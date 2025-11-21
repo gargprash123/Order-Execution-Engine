@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  # This creates your Postgres Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: order_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: order_engine
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # This creates your Redis Cache
+  redis:
+    image: redis:alpine
+    container_name: order_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
